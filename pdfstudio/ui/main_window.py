@@ -62,6 +62,13 @@ class MainWindow(QtWidgets.QMainWindow):
         self._panel_timer.setInterval(350)
         self._panel_timer.timeout.connect(self._refresh_panels)
 
+        # 视口尺寸一变就要重算「适应宽度 / 整页」。用定时器合并连续的 Resize，
+        # 否则一次布局抖动里会排上一长串重算，把事件队列堵住。
+        self._fit_timer = QtCore.QTimer(self)
+        self._fit_timer.setSingleShot(True)
+        self._fit_timer.setInterval(0)
+        self._fit_timer.timeout.connect(self._apply_fit)
+
         self._sync_ui()
         if path:
             QtCore.QTimer.singleShot(60, lambda: self.open_path(path))
@@ -380,6 +387,7 @@ class MainWindow(QtWidgets.QMainWindow):
     def _wire(self):
         self.page_view.pageChanged.connect(self._on_page_changed)
         self.page_view.zoomChanged.connect(self._on_zoom_changed)
+        self.page_view.zoomEdited.connect(self._on_zoom_edited)
         self.page_view.modified.connect(self._on_modified)
         self.page_view.hintChanged.connect(self.status_label.setText)
         self.page_view.selectionChanged.connect(self._on_selection_changed)
@@ -454,6 +462,9 @@ class MainWindow(QtWidgets.QMainWindow):
         else:
             self.page_view.reload()
             self._panel_timer.start()
+            # 旋转 / 撤销 / 换序之后页面尺寸可能变了，适应模式要重新算一次，
+            # 不能只等滚动条显隐恰好触发的那个 viewport Resize。
+            self._schedule_fit()
         self._sync_ui()
 
     def _refresh_panels(self):
@@ -474,11 +485,22 @@ class MainWindow(QtWidgets.QMainWindow):
         if self.doc.is_open:
             width, height = self.doc.page_size(index)
             self.size_label.setText("%.0f × %.0f pt" % (width, height))
+        # 每页尺寸可能不同（公文里混排横竖页很常见），换页后也要重新适应。
+        self._schedule_fit()
 
     def _on_zoom_changed(self, zoom):
         text = "%d%%" % int(round(zoom * 100))
         self.zoom_label.setText(text)
         self.zoom_button.setText(text)
+
+    def _on_zoom_edited(self, zoom):
+        """Ctrl+滚轮是手动缩放，和工具栏的缩放按钮一样要退出适应状态。
+
+        否则之前残留的 _fit_mode 会在下一次换页、旋转或窗口尺寸变化时
+        把滚轮调好的比例又覆盖回去。
+        """
+        self._fit_mode = None
+        self._fit_timer.stop()
 
     def _on_modified(self, label):
         self.status_label.setText("%s 已完成" % label)
@@ -672,9 +694,21 @@ class MainWindow(QtWidgets.QMainWindow):
         else:
             self.page_view.fit_page()
 
+    def _schedule_fit(self):
+        """把一次「适应宽度 / 整页」重算排到当前事件处理完之后。
+
+        滚动条显隐也会让 viewport 收到 Resize，而 fit 的结果又会反过来
+        影响滚动条。这里合并成一次延迟调用；fit 的计算本身已经与滚动条
+        状态无关（见 PageView._fit_viewport_size），重复调用得到同一个
+        zoom，set_zoom 会直接返回，所以不会再互相触发。
+        """
+        if self._fit_mode and self.doc.is_open:
+            self._fit_timer.start()
+
     def _manual_zoom(self, value=None, factor=None):
         """手动缩放时退出"自动适应"状态。"""
         self._fit_mode = None
+        self._fit_timer.stop()
         if factor is not None:
             self.page_view.set_zoom(self.page_view.zoom * factor)
         elif value is not None:
@@ -682,8 +716,7 @@ class MainWindow(QtWidgets.QMainWindow):
 
     def eventFilter(self, obj, event):
         if obj is self.scroll.viewport() and event.type() == QtCore.QEvent.Resize:
-            if self._fit_mode and self.doc.is_open:
-                QtCore.QTimer.singleShot(0, self._apply_fit)
+            self._schedule_fit()
         return QtWidgets.QMainWindow.eventFilter(self, obj, event)
 
     def _toggle_sidebar(self, checked):

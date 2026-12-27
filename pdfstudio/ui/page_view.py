@@ -55,6 +55,9 @@ MAX_ZOOM = 8.0
 class PageView(QtWidgets.QWidget):
     pageChanged = Signal(int)
     zoomChanged = Signal(float)
+    # 用户主动缩放（Ctrl+滚轮），区别于 fit / 程序化 set_zoom；
+    # 主窗口收到后要退出「适应宽度 / 整页」状态
+    zoomEdited = Signal(float)
     modified = Signal(str)
     selectionChanged = Signal(object)
     hintChanged = Signal(str)
@@ -151,19 +154,42 @@ class PageView(QtWidgets.QWidget):
     def fit_width(self):
         if self.doc is None or not self.doc.is_open or self._scroll_area is None:
             return
-        available = self._scroll_area.viewport().width() - self.MARGIN * 2 - 8
+        available = self._fit_viewport_size()[0] - self.MARGIN * 2 - 8
         width, _height = self.doc.page_size(self.page_index)
-        if width > 0:
+        if width > 0 and available > 0:
             self.set_zoom(available / width)
 
     def fit_page(self):
         if self.doc is None or not self.doc.is_open or self._scroll_area is None:
             return
-        avail_w = self._scroll_area.viewport().width() - self.MARGIN * 2 - 8
-        avail_h = self._scroll_area.viewport().height() - self.MARGIN * 2 - 8
+        avail_w, avail_h = self._fit_viewport_size()
+        avail_w -= self.MARGIN * 2 + 8
+        avail_h -= self.MARGIN * 2 + 8
         width, height = self.doc.page_size(self.page_index)
-        if width > 0 and height > 0:
+        if width > 0 and height > 0 and avail_w > 0 and avail_h > 0:
             self.set_zoom(min(avail_w / width, avail_h / height))
+
+    def _fit_viewport_size(self):
+        """「适应宽度 / 整页」可用的视口尺寸（已经为滚动条留好位置）。
+
+        不能直接用 viewport().size()：滚动条出现或消失时视口尺寸会跟着变，
+        而 fit 算出来的缩放又可能让滚动条再次切换。于是
+        Resize → 重新 fit → 滚动条切换 → Resize 一直循环，界面就卡死了
+        （打开文档后默认是适应宽度，此时旋转页面最容易命中）。
+
+        这里把滚动条占的空间无论当前显不显示都先扣掉，结果只取决于滚动
+        区域本身的大小，与滚动条状态无关，循环就被切断了。
+        """
+        area = self._scroll_area
+        width = area.viewport().width()
+        height = area.viewport().height()
+        vbar = area.verticalScrollBar()
+        hbar = area.horizontalScrollBar()
+        if not vbar.isVisible():
+            width -= vbar.sizeHint().width()
+        if not hbar.isVisible():
+            height -= hbar.sizeHint().height()
+        return max(1, width), max(1, height)
 
     def set_tool(self, name):
         self.tool = name
@@ -678,6 +704,7 @@ class PageView(QtWidgets.QWidget):
                 pos = QtCore.QPointF(event.position() if hasattr(event, "position") else event.pos())
                 factor = 1.15 if delta > 0 else 1 / 1.15
                 self.set_zoom(self.zoom * factor, anchor=pos)
+                self.zoomEdited.emit(self.zoom)
             event.accept()
             return
         if self._scroll_area is not None:
