@@ -22,7 +22,7 @@ import tarfile
 import time
 
 APP_ID = "pdfstudio"
-VERSION = "1.0.0"
+VERSION = "1.0.1"
 NAME = "%s-%s" % (APP_ID, VERSION)
 
 HERE = os.path.dirname(os.path.abspath(__file__))

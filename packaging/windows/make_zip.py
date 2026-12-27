@@ -3,7 +3,7 @@
 
     python packaging/windows/make_zip.py
 
-产物：packaging/windows/build/PDF工作台-1.0.0-Windows.zip
+产物：packaging/windows/build/PDF工作台-1.0.1-Windows.zip
 
 包里是"解压 → 双击 安装.bat"就能用的结构，不需要管理员权限。
 """
@@ -15,7 +15,7 @@ import zipfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
-VERSION = "1.0.0"
+VERSION = "1.0.1"
 NAME = u"PDF工作台-%s-Windows" % VERSION
 
 # 找打包产物：自动挑最新那次构建。

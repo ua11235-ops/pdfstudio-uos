@@ -4,14 +4,14 @@
 #   ./build_deb.sh
 #
 # 产物：build/pdfstudio_<版本>_all.deb
-# 安装：sudo dpkg -i build/pdfstudio_1.0.0_all.deb
+# 安装：sudo dpkg -i build/pdfstudio_1.0.1_all.deb
 #       sudo apt -f install        # 若提示缺少依赖
 
 set -e
 
 APP_ID="pdfstudio"
 APP_NAME="PDF 工作台"
-VERSION="1.0.0"
+VERSION="1.0.1"
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 SRC_DIR="$(cd "${SCRIPT_DIR}/.." && pwd)"

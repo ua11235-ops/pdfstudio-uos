@@ -18,7 +18,7 @@ set -e
 
 APP_ID="pdfstudio"
 APP_NAME="PDF 工作台"
-VERSION="1.0.0"
+VERSION="1.0.1"
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 SRC_DIR="$(cd "${SCRIPT_DIR}/.." && pwd)"

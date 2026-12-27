@@ -19,7 +19,7 @@
 
 param(
     [string]$Repo = "pdfstudio-uos",
-    [string]$Tag = "v1.0.0",
+    [string]$Tag = "v1.0.1",
     [string]$Owner = "",
     [switch]$SkipVerify
 )
@@ -141,7 +141,7 @@ try {
     }
     $payload = @{
         tag_name   = $Tag
-        name       = "PDF 工作台 1.0.0"
+        name       = "PDF 工作台 1.0.1"
         body       = [System.IO.File]::ReadAllText($notesPath, [System.Text.Encoding]::UTF8)
         draft      = $false
         prerelease = $false

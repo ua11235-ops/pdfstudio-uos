@@ -4,5 +4,5 @@
 APP_NAME = "PDF Studio"
 APP_NAME_CN = "PDF 工作台"
 APP_ID = "pdfstudio"
-__version__ = "1.0.0"
+__version__ = "1.0.1"
 __author__ = "PDF Studio Project"

@@ -33,7 +33,7 @@ except ImportError:
     sys.exit("这个测试只能在 Windows 上跑")
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ZIP = os.path.join(HERE, "build", u"PDF工作台-1.0.0-Windows.zip")
+ZIP = os.path.join(HERE, "build", u"PDF工作台-1.0.1-Windows.zip")
 
 APP_NAME = u"PDF 工作台"
 PROG_ID = "PDFStudio.Document"

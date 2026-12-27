@@ -114,8 +114,8 @@
 ### 方式一：一键脚本（推荐）
 
 ```bash
-tar -xzf pdfstudio-1.0.0.tar.gz      # 解压发行包
-cd pdfstudio-1.0.0                   # 进解压出来的目录
+tar -xzf pdfstudio-1.0.1.tar.gz      # 解压发行包
+cd pdfstudio-1.0.1                   # 进解压出来的目录
 
 # 安装到系统（需要 root，所有用户可用）
 sudo ./packaging/install.sh
@@ -215,8 +215,8 @@ python3 packaging/make_release.py --with-wheels
 ### 方式二：deb 包
 
 ```bash
-./packaging/build_deb.sh                 # 生成 build/pdfstudio_1.0.0_all.deb
-sudo dpkg -i build/pdfstudio_1.0.0_all.deb
+./packaging/build_deb.sh                 # 生成 build/pdfstudio_1.0.1_all.deb
+sudo dpkg -i build/pdfstudio_1.0.1_all.deb
 sudo apt -f install                      # 若提示缺少依赖
 ```
 
@@ -241,7 +241,7 @@ Windows 上不需要用户装 Python，直接发一个压缩包：
 python -m PyInstaller packaging/windows/pdfstudio.spec --noconfirm \
     --distpath packaging/windows/dist --workpath packaging/windows/build
 python packaging/windows/make_zip.py
-# → packaging/windows/build/PDF工作台-1.0.0-Windows.zip  （约 51 MB）
+# → packaging/windows/build/PDF工作台-1.0.1-Windows.zip  （约 44 MB）
 ```
 
 对方拿到 zip 后：**解压 → 双击「安装.bat」**。安装到

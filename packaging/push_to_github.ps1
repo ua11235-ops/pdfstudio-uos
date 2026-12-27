@@ -8,7 +8,7 @@
 #   1. 用 token 调 GitHub API 建一个私有仓库 pdfstudio-uos（已存在则跳过）
 #   2. 把 origin 指到该仓库
 #   3. 推送 main 分支
-#   4. 打 tag v1.0.0 并推送
+#   4. 打 tag v1.0.1 并推送
 #
 # token 需要权限：classic 勾 repo；fine-grained 需要
 #   Administration: Read and write（建仓库）+ Contents: Read and write（推代码）
@@ -19,7 +19,7 @@
 param(
     [string]$Owner = "",
     [string]$Repo = "pdfstudio-uos",
-    [string]$Tag = "v1.0.0",
+    [string]$Tag = "v1.0.1",
     [switch]$SkipTag
 )
 

@@ -5,7 +5,7 @@
 #   ./make_release.sh --with-wheels   # 连离线依赖一起打（约 85MB）
 #
 # 产物：packaging/build/pdfstudio-<版本>.tar.gz
-# 用法：tar -xzf pdfstudio-1.0.0.tar.gz && cd pdfstudio-1.0.0
+# 用法：tar -xzf pdfstudio-1.0.1.tar.gz && cd pdfstudio-1.0.1
 #       sudo ./packaging/install.sh
 #
 # UOS 的 apt 源要激活才能用，装不上依赖时用 --with-wheels 最省事：

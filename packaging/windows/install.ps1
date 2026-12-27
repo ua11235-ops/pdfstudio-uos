@@ -25,7 +25,7 @@ $AppName    = "PDF 工作台"
 $AppId      = "PDFStudio"
 $ExeName    = "PDFStudio.exe"
 $ProgId     = "PDFStudio.Document"
-$Version    = "1.0.0"
+$Version    = "1.0.1"
 
 $SourceDir  = Split-Path -Parent $MyInvocation.MyCommand.Path
 $InstallDir = Join-Path $env:LOCALAPPDATA "Programs\PDFStudio"

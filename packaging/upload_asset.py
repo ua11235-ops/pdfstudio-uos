@@ -3,7 +3,7 @@
 
 为什么单独用 Python 传：
     PowerShell 调 Invoke-RestMethod 时，文件名里的中文会被转成
-    "PDF工作台-1.0.0-Windows.zip" -> "PDF.-1.0.0-Windows.zip"，
+    "PDF工作台-1.0.1-Windows.zip" -> "PDF.-1.0.1-Windows.zip"，
     上传后 GitHub 上就是这个名字，用户下载会看到一个莫名其妙的点。
     用 Python 显式 quote 文件名，字节层面可控。
 """
@@ -39,7 +39,7 @@ def main():
         sys.stderr.write("没有 GH_TOKEN\n")
         return 1
 
-    owner, repo, tag = "ua11235-ops", "pdfstudio-uos", "v1.0.0"
+    owner, repo, tag = "ua11235-ops", "pdfstudio-uos", "v1.0.1"
     root = sys.argv[1] if len(sys.argv) > 1 else os.getcwd()
     path = sys.argv[2]
     if not os.path.isabs(path):

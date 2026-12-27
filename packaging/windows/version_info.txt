@@ -17,12 +17,12 @@ VSVersionInfo(
                 [
                     StringStruct("CompanyName", "PDF Studio"),
                     StringStruct("FileDescription", "PDF 工作台"),
-                    StringStruct("FileVersion", "1.0.0.0"),
+                    StringStruct("FileVersion", "1.0.1.0"),
                     StringStruct("InternalName", "PDFStudio"),
                     StringStruct("LegalCopyright", "MIT License"),
                     StringStruct("OriginalFilename", "PDFStudio.exe"),
                     StringStruct("ProductName", "PDF 工作台"),
-                    StringStruct("ProductVersion", "1.0.0.0"),
+                    StringStruct("ProductVersion", "1.0.1.0"),
                 ],
             )
         ]),
